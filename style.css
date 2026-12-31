@@ -1,0 +1,211 @@
+:root {
+  --bg-canvas: #1f2224;
+  --bg-surface: #2b2f33;
+  --bg-elevated: #373c41;
+  --tile-bg: #e7dedd;
+  --tile-hover: #f4eceb;
+  --tile-disabled: #d8c3b8;
+  --text-primary: #f5efef;
+  --text-muted: #b8b0b0;
+  --accent-x: #c84b45;
+  --accent-o: #2b6cb0;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.35);
+  --shadow-tile: 0 6px 16px rgba(0, 0, 0, 0.22);
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100dvh;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(200, 75, 69, 0.14), transparent 55%),
+    var(--bg-canvas);
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+
+main {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+/* Winner / Draw Banner */
+.msg-container {
+  width: 100%;
+  max-width: 480px;
+  padding: 1.15rem 1.5rem;
+  border-radius: var(--radius-lg);
+  background: rgba(43, 47, 51, 0.85);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem 1.25rem;
+  animation: popIn 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+#msg {
+  font-size: clamp(1.1rem, 3.2vw, 1.45rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 !important;
+}
+
+/* Board Wrapper */
+.container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.game {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(0.6rem, 2.2vw, 0.9rem);
+  width: min(90vw, 390px);
+  aspect-ratio: 1 / 1;
+  padding: clamp(0.75rem, 2.5vw, 1rem);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+.box {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-md);
+  background: var(--tile-bg);
+  color: var(--accent-x);
+  font-size: clamp(2.2rem, 10vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--shadow-tile);
+  transition:
+    transform 0.14s ease,
+    background-color 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
+  display: grid;
+  place-items: center;
+}
+
+.box:hover:not(:disabled) {
+  background: var(--tile-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
+}
+
+.box:active:not(:disabled) {
+  transform: translateY(0) scale(0.97);
+}
+
+.box:focus-visible {
+  outline: 3px solid var(--text-primary);
+  outline-offset: 3px;
+}
+
+.box:disabled {
+  cursor: not-allowed;
+  opacity: 0.96;
+}
+
+/* Action Buttons */
+#reset-btn,
+#new-btn {
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    transform 0.14s ease,
+    background-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+#reset-btn {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+#reset-btn:hover {
+  background: #454b52;
+  transform: translateY(-1px);
+}
+
+#new-btn {
+  background: var(--accent-x);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 6px 18px rgba(200, 75, 69, 0.35);
+}
+
+#new-btn:hover {
+  background: #d65650;
+  transform: translateY(-1px);
+}
+
+#reset-btn:active,
+#new-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+#reset-btn:focus-visible,
+#new-btn:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 3px;
+}
+
+.hide {
+  display: none;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
